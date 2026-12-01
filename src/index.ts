@@ -18,10 +18,10 @@ const cursor = {
 
     return ret;
   },
-  up: (count = 1): string => `${CSI}${count}A`,
-  down: (count = 1): string => `${CSI}${count}B`,
-  forward: (count = 1): string => `${CSI}${count}C`,
-  backward: (count = 1): string => `${CSI}${count}D`,
+  up: (count = 1): string => count === 0 ? '' : `${CSI}${count}A`,
+  down: (count = 1): string => count === 0 ? '' : `${CSI}${count}B`,
+  forward: (count = 1): string => count === 0 ? '' : `${CSI}${count}C`,
+  backward: (count = 1): string => count === 0 ? '' : `${CSI}${count}D`,
   nextLine: (count = 1): string => `${CSI}E`.repeat(count),
   prevLine: (count = 1): string => `${CSI}F`.repeat(count),
   left: `${CSI}G`,
